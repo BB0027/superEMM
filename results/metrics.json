@@ -1,0 +1,122 @@
+[
+  {
+    "scenario": "slalom",
+    "enable_env": false,
+    "final_xy": [
+      5.768,
+      0.418
+    ],
+    "coll_frames": 125,
+    "min_clear_m": -0.072,
+    "fallen": false,
+    "mean_search_ms": 1.84,
+    "switches": 19,
+    "out_mp4": "/mnt2/ztx/emm_supermimic_mvp/videos/final_10k/01a_slalom_baseline.mp4"
+  },
+  {
+    "scenario": "slalom",
+    "enable_env": true,
+    "final_xy": [
+      8.48,
+      0.554
+    ],
+    "coll_frames": 0,
+    "min_clear_m": 0.359,
+    "fallen": false,
+    "mean_search_ms": 5.45,
+    "switches": 22,
+    "out_mp4": "/mnt2/ztx/emm_supermimic_mvp/videos/final_10k/01b_slalom_emm.mp4"
+  },
+  {
+    "scenario": "corridor",
+    "enable_env": false,
+    "final_xy": [
+      8.27,
+      0.642
+    ],
+    "coll_frames": 62,
+    "min_clear_m": -0.002,
+    "fallen": false,
+    "mean_search_ms": 1.7,
+    "switches": 9,
+    "out_mp4": "/mnt2/ztx/emm_supermimic_mvp/videos/final_10k/02a_corridor_baseline.mp4"
+  },
+  {
+    "scenario": "corridor",
+    "enable_env": true,
+    "final_xy": [
+      7.897,
+      0.078
+    ],
+    "coll_frames": 0,
+    "min_clear_m": 0.208,
+    "fallen": false,
+    "mean_search_ms": 9.82,
+    "switches": 15,
+    "out_mp4": "/mnt2/ztx/emm_supermimic_mvp/videos/final_10k/02b_corridor_emm.mp4"
+  },
+  {
+    "scenario": "dynamic_dodge",
+    "enable_env": false,
+    "final_xy": [
+      -1.609,
+      -0.836
+    ],
+    "coll_frames": 38,
+    "min_clear_m": -0.024,
+    "fallen": false,
+    "mean_search_ms": 1.77,
+    "switches": 2,
+    "out_mp4": "/mnt2/ztx/emm_supermimic_mvp/videos/final_10k/03a_dynamic_baseline.mp4"
+  },
+  {
+    "scenario": "dynamic_dodge",
+    "enable_env": true,
+    "final_xy": [
+      -0.997,
+      1.542
+    ],
+    "coll_frames": 0,
+    "min_clear_m": 0.736,
+    "fallen": false,
+    "mean_search_ms": 5.53,
+    "switches": 25,
+    "out_mp4": "/mnt2/ztx/emm_supermimic_mvp/videos/final_10k/03b_dynamic_emm.mp4"
+  },
+  {
+    "scenario": "low_beam",
+    "enable_env": false,
+    "final_xy": [
+      1.393,
+      0.778
+    ],
+    "coll_frames": 280,
+    "min_clear_m": -0.079,
+    "fallen": false,
+    "mean_search_ms": 1.69,
+    "switches": 20,
+    "out_mp4": "/mnt2/ztx/emm_supermimic_mvp/videos/final_10k/04a_low_beam_baseline.mp4",
+    "z_pre": 1.125,
+    "z_under_mean": 1.119,
+    "z_under_min": 1.055,
+    "z_post": null
+  },
+  {
+    "scenario": "low_beam",
+    "enable_env": true,
+    "final_xy": [
+      6.406,
+      -0.231
+    ],
+    "coll_frames": 0,
+    "min_clear_m": 0.179,
+    "fallen": false,
+    "mean_search_ms": 5.58,
+    "switches": 18,
+    "out_mp4": "/mnt2/ztx/emm_supermimic_mvp/videos/final_10k/04b_low_beam_emm.mp4",
+    "z_pre": 1.147,
+    "z_under_mean": 0.898,
+    "z_under_min": 0.865,
+    "z_post": 1.125
+  }
+]
