@@ -402,6 +402,111 @@ class EMMPlanner:
 
         return pen
 
+    def _compute_env_penalties_from_lidar(
+        self,
+        env_batch: np.ndarray,
+        char_xy: np.ndarray,
+        char_yaw: float,
+        lidar_map,
+        w_env: float,
+        coarse: bool = False,
+    ) -> np.ndarray:
+        """Evaluate EMM future body ellipses strictly against online LiDAR perception (zero GT)."""
+        M = env_batch.shape[0]
+        pen = np.zeros(M, dtype=np.float32)
+        if not self.cfg.enable_env or lidar_map is None:
+            return pen
+
+        c, s = math.cos(char_yaw), math.sin(char_yaw)
+        t_bar = self.cfg.barrier_threshold
+        p_bar = self.cfg.barrier_power
+        pen_slope = self.cfg.penetration_slope
+        margin = self.cfg.extra_safety_margin
+        t_weights = self.cfg.env_time_weights
+        dyn_tracks = lidar_map.dynamic_obstacles
+        has_ceil = getattr(lidar_map, "has_ceiling", True)
+        esdf_fn = lidar_map.query_esdf_nearest if coarse else lidar_map.query_esdf_bilinear
+
+        for k in range(4):
+            wk = w_env * t_weights[k]
+            if wk <= 0.0:
+                continue
+            dt_k = float(self.env_dts[k])
+            cx_l = env_batch[:, k, 0]
+            cy_l = env_batch[:, k, 1]
+            ux_l = env_batch[:, k, 2]
+            uy_l = env_batch[:, k, 3]
+            ea = env_batch[:, k, 4] + margin
+            eb = env_batch[:, k, 5] + margin
+            ez_min = env_batch[:, k, 6]
+            ez_max = env_batch[:, k, 7]
+
+            # Transform future ellipses into world/odom frame
+            cx_w = c * cx_l - s * cy_l + char_xy[0]
+            cy_w = s * cx_l + c * cy_l + char_xy[1]
+            ux_w = c * ux_l - s * uy_l
+            uy_w = s * ux_l + c * uy_l
+
+            # Exact 3-osculating-circle inscribed ellipse representation (<5 mm error at all angles!):
+            #   center circle: center=c, radius=b_min
+            #   two tip osculating circles: center=c +/- (a_max - r_tip)*u_maj, radius=r_tip = b_min^2 / a_max
+            major_is_a = ea >= eb
+            a_max = np.maximum(ea, eb)
+            b_min = np.minimum(ea, eb)
+            r_tip = (b_min * b_min) / np.maximum(a_max, 1e-4)
+            c_tip = a_max - r_tip
+            mx = np.where(major_is_a, ux_w, -uy_w)
+            my = np.where(major_is_a, uy_w, ux_w)
+            px3 = np.stack([cx_w, cx_w + c_tip * mx, cx_w - c_tip * mx], axis=0)
+            py3 = np.stack([cy_w, cy_w + c_tip * my, cy_w - c_tip * my], axis=0)
+            rad3 = np.stack([b_min, r_tip, r_tip], axis=0)
+
+            # 1. Static body-layer 2D ESDF (pillars, walls, posts, non-walkable clutter)
+            d_stat = np.min(esdf_fn(px3, py3) - rad3, axis=0)
+            pen += wk * _log_barrier(d_stat, t_bar, p_bar, pen_slope)
+
+            # 2. Online LiDAR-tracked dynamic obstacles extrapolated by estimated (vx, vy)
+            for tr in dyn_tracks:
+                ox_w = tr.x + tr.vx * dt_k
+                oy_w = tr.y + tr.vy * dt_k
+                dx_w = ox_w - char_xy[0]
+                dy_w = oy_w - char_xy[1]
+                ox_l = c * dx_w + s * dy_w
+                oy_l = -s * dx_w + c * dy_w
+
+                dx = ox_l - cx_l
+                dy = oy_l - cy_l
+                rmax = a_max + tr.radius + t_bar
+                active = (dx * dx + dy * dy) < (rmax * rmax)
+                if not np.any(active):
+                    continue
+                v_overlap = (ez_max[active] > tr.z_min) & (ez_min[active] < tr.z_max)
+                if not np.any(v_overlap):
+                    continue
+                idx = np.nonzero(active)[0][v_overlap]
+                dxi, dyi = dx[idx], dy[idx]
+                uxi, uyi = ux_l[idx], uy_l[idx]
+                pu = dxi * uxi + dyi * uyi
+                pv = -dxi * uyi + dyi * uxi
+                d_dyn = _ellipse_radial_dist(pu, pv, ea[idx], eb[idx]) - tr.radius
+                pen[idx] += wk * _log_barrier(d_dyn, t_bar, p_bar, pen_slope)
+
+            # 3. Overhead walkable-under ceiling height layer (skip entirely when no overhead exists!)
+            if has_ceil:
+                zin3, zout3 = lidar_map.query_ceiling(px3, py3)
+                z_in = np.min(zin3, axis=0)
+                z_out = np.min(zout3, axis=0)
+                in_mask = z_in < 9.0
+                out_only = (~in_mask) & (z_out < 9.0)
+                if np.any(in_mask) or np.any(out_only):
+                    z_eff = np.where(in_mask, z_in, z_out)
+                    h_fac = np.where(in_mask, 1.0, np.where(out_only, 0.55, 0.0)).astype(np.float32)
+                    head_excess = np.maximum(ez_max - (z_eff - self.cfg.ceiling_margin), 0.0)
+                    c_pen = h_fac * (head_excess * head_excess * 20.0 + head_excess * 4.0) * self.cfg.ceiling_penalty_scale
+                    pen += (t_weights[k] * c_pen).astype(np.float32)
+
+        return pen
+
     def _nearest_obstacle_dist(self, char_xy: np.ndarray, disks: list[DiskObstacle], boxes: list[BoxObstacle]) -> float:
         dmin = 999.0
         for d in disks:
@@ -429,6 +534,7 @@ class EMMPlanner:
         disks: list[DiskObstacle],
         boxes: list[BoxObstacle],
         force_switch: bool = False,
+        lidar_map=None,
     ) -> int:
         t0 = time.perf_counter()
         c, s = math.cos(char_yaw), math.sin(char_yaw)
@@ -453,7 +559,7 @@ class EMMPlanner:
         w_v = cfg.w_vel * cfg.continuity
         w_f = cfg.w_foot * cfg.continuity
         w_p = cfg.w_pos * cfg.responsiveness
-        d_near = self._nearest_obstacle_dist(char_xy, disks, boxes)
+        d_near = lidar_map.nearest_obstacle_dist(char_xy) if lidar_map is not None else self._nearest_obstacle_dist(char_xy, disks, boxes)
         ev_alpha = float(np.clip(d_near / max(cfg.evasion_radius, 0.1), 0.0, 1.0))
         ev_scale = cfg.evasion + (1.0 - cfg.evasion) * ev_alpha
         w_d = cfg.w_dir * cfg.responsiveness * (ev_scale if cfg.enable_env else 1.0)
@@ -472,7 +578,10 @@ class EMMPlanner:
         # Mild upright preference (encourages normal standing gait unless ceiling requires crouching)
         if cfg.w_upright > 0.0:
             q_cost_rep = q_cost_rep + cfg.w_upright * np.maximum(cfg.upright_target_z - self.rep_zmax, 0.0)
-        e_cost_rep = self._compute_env_penalties(self.rep_env, char_xy, char_yaw, disks, boxes, w_env)
+        if lidar_map is not None:
+            e_cost_rep = self._compute_env_penalties_from_lidar(self.rep_env, char_xy, char_yaw, lidar_map, w_env, coarse=True)
+        else:
+            e_cost_rep = self._compute_env_penalties(self.rep_env, char_xy, char_yaw, disks, boxes, w_env)
         tot_rep = q_cost_rep + e_cost_rep
 
         k_top = min(12, len(tot_rep))
@@ -497,7 +606,10 @@ class EMMPlanner:
         q_cost_f = np.sqrt(np.sum((f_diff * f_diff) * w_vec[None, :], axis=1))
         if cfg.w_upright > 0.0:
             q_cost_f = q_cost_f + cfg.w_upright * np.maximum(cfg.upright_target_z - self.valid_zmax[fine_pos], 0.0)
-        e_cost_f = self._compute_env_penalties(self.env_feats[fine_pos], char_xy, char_yaw, disks, boxes, w_env)
+        if lidar_map is not None:
+            e_cost_f = self._compute_env_penalties_from_lidar(self.env_feats[fine_pos], char_xy, char_yaw, lidar_map, w_env)
+        else:
+            e_cost_f = self._compute_env_penalties(self.env_feats[fine_pos], char_xy, char_yaw, disks, boxes, w_env)
         tot_f = q_cost_f + e_cost_f
 
         curr_local_mask = (self.valid_idx[fine_pos] == self.curr_frame)

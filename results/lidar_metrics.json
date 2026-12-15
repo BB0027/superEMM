@@ -1,0 +1,170 @@
+[
+  {
+    "scenario": "slalom",
+    "perception": "lidar",
+    "enable_env": true,
+    "odom_noise": [
+      0.0,
+      0.0
+    ],
+    "final_xy": [
+      9.329,
+      -0.447
+    ],
+    "coll_frames": 0,
+    "min_clear_m": 0.439,
+    "fallen": false,
+    "mean_search_ms": 6.46,
+    "mean_lidar_ms": 4.33,
+    "switches": 16,
+    "out_mp4": "/mnt2/ztx/emm_supermimic_mvp/videos/lidar_10k/01c_slalom_lidar.mp4"
+  },
+  {
+    "scenario": "corridor",
+    "perception": "lidar",
+    "enable_env": true,
+    "odom_noise": [
+      0.0,
+      0.0
+    ],
+    "final_xy": [
+      6.503,
+      -0.456
+    ],
+    "coll_frames": 0,
+    "min_clear_m": 0.256,
+    "fallen": false,
+    "mean_search_ms": 8.78,
+    "mean_lidar_ms": 5.66,
+    "switches": 16,
+    "out_mp4": "/mnt2/ztx/emm_supermimic_mvp/videos/lidar_10k/02c_corridor_lidar.mp4"
+  },
+  {
+    "scenario": "dynamic_dodge",
+    "perception": "lidar",
+    "enable_env": true,
+    "odom_noise": [
+      0.0,
+      0.0
+    ],
+    "final_xy": [
+      -1.446,
+      1.532
+    ],
+    "coll_frames": 0,
+    "min_clear_m": 0.919,
+    "fallen": false,
+    "mean_search_ms": 8.74,
+    "mean_lidar_ms": 4.55,
+    "switches": 13,
+    "out_mp4": "/mnt2/ztx/emm_supermimic_mvp/videos/lidar_10k/03c_dynamic_lidar.mp4"
+  },
+  {
+    "scenario": "low_beam",
+    "perception": "lidar",
+    "enable_env": true,
+    "odom_noise": [
+      0.0,
+      0.0
+    ],
+    "final_xy": [
+      8.279,
+      -0.312
+    ],
+    "coll_frames": 0,
+    "min_clear_m": 0.172,
+    "fallen": false,
+    "mean_search_ms": 10.99,
+    "mean_lidar_ms": 4.74,
+    "switches": 14,
+    "out_mp4": "/mnt2/ztx/emm_supermimic_mvp/videos/lidar_10k/04c_low_beam_lidar.mp4",
+    "z_pre": 1.137,
+    "z_under_mean": 0.882,
+    "z_under_min": 0.843,
+    "z_post": 1.194
+  },
+  {
+    "scenario": "slalom",
+    "perception": "lidar",
+    "enable_env": true,
+    "odom_noise": [
+      0.01,
+      0.008
+    ],
+    "final_xy": [
+      9.518,
+      -0.675
+    ],
+    "coll_frames": 0,
+    "min_clear_m": 0.426,
+    "fallen": false,
+    "mean_search_ms": 8.57,
+    "mean_lidar_ms": 4.91,
+    "switches": 23,
+    "out_mp4": null
+  },
+  {
+    "scenario": "corridor",
+    "perception": "lidar",
+    "enable_env": true,
+    "odom_noise": [
+      0.01,
+      0.008
+    ],
+    "final_xy": [
+      8.266,
+      0.654
+    ],
+    "coll_frames": 0,
+    "min_clear_m": 0.221,
+    "fallen": false,
+    "mean_search_ms": 7.91,
+    "mean_lidar_ms": 5.47,
+    "switches": 18,
+    "out_mp4": null
+  },
+  {
+    "scenario": "dynamic_dodge",
+    "perception": "lidar",
+    "enable_env": true,
+    "odom_noise": [
+      0.01,
+      0.008
+    ],
+    "final_xy": [
+      -1.072,
+      1.977
+    ],
+    "coll_frames": 0,
+    "min_clear_m": 0.818,
+    "fallen": false,
+    "mean_search_ms": 9.78,
+    "mean_lidar_ms": 4.39,
+    "switches": 22,
+    "out_mp4": null
+  },
+  {
+    "scenario": "low_beam",
+    "perception": "lidar",
+    "enable_env": true,
+    "odom_noise": [
+      0.01,
+      0.008
+    ],
+    "final_xy": [
+      8.182,
+      -0.12
+    ],
+    "coll_frames": 0,
+    "min_clear_m": 0.173,
+    "fallen": false,
+    "mean_search_ms": 10.64,
+    "mean_lidar_ms": 4.99,
+    "switches": 17,
+    "out_mp4": null,
+    "z_pre": 1.127,
+    "z_under_mean": 0.893,
+    "z_under_min": 0.876,
+    "z_post": 1.118
+  }
+]
