@@ -7,16 +7,21 @@ NUM_ENVS="${4:-4096}"
 LOG_INT="${5:-100}"
 
 export WANDB_MODE=disabled
-export WARP_CACHE_PATH=/mnt2/ztx/emm_supermimic_mvp/.warp_cache
-export TORCHINDUCTOR_CACHE_DIR=/mnt2/ztx/emm_supermimic_mvp/.inductor_cache
-export TMPDIR=/mnt2/ztx/emm_supermimic_mvp/tmp
+SUPEREMM_ROOT="${SUPEREMM_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
+SUPERMIMIC_ROOT="${SUPERMIMIC_ROOT:-${SUPEREMM_ROOT}/supermimic}"
+PYTHON_BIN="${PYTHON_BIN:-${SUPERMIMIC_ROOT}/.venv/bin/python}"
+PACKED_DIR="${PACKED_DIR:-${SUPEREMM_ROOT}/data/g1_emm_packed}"
+export WARP_CACHE_PATH="${WARP_CACHE_PATH:-${SUPEREMM_ROOT}/.warp_cache}"
+export TORCHINDUCTOR_CACHE_DIR="${TORCHINDUCTOR_CACHE_DIR:-${SUPEREMM_ROOT}/.inductor_cache}"
+export TMPDIR="${TMPDIR:-${SUPEREMM_ROOT}/tmp}"
 export PYTHONUNBUFFERED=1
 
-cd /mnt2/ztx/emm_supermimic_mvp/runs
-exec /mnt2/ztx/emm_supermimic_mvp/supermimic/.venv/bin/python \
-  /mnt2/ztx/emm_supermimic_mvp/supermimic/src/supermimic/scripts/train.py \
+mkdir -p "$WARP_CACHE_PATH" "$TORCHINDUCTOR_CACHE_DIR" "$TMPDIR" "${SUPEREMM_ROOT}/runs"
+cd "${SUPEREMM_ROOT}/runs"
+exec "$PYTHON_BIN" \
+  "${SUPERMIMIC_ROOT}/src/supermimic/scripts/train.py" \
   SuperMimic-GenCoord-G1 \
-  --motion-file /mnt2/ztx/emm_supermimic_mvp/data/g1_emm_packed \
+  --motion-file "$PACKED_DIR" \
   --num-envs "$NUM_ENVS" \
   --runner.actor-obs proprio \
   --runner.history-length 10 \

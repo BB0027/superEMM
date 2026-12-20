@@ -704,8 +704,10 @@ def make_goal_target(char_xy: np.ndarray, goal_xy: np.ndarray, speed: float) -> 
 
 
 def _selftest() -> None:
-    packed = "/mnt2/ztx/emm_supermimic_mvp/data/g1_emm_packed"
-    db = "/mnt2/ztx/emm_supermimic_mvp/data/emm_db.npz"
+    import os
+    root = Path(os.environ.get("SUPEREMM_ROOT", Path(__file__).resolve().parent.parent))
+    packed = str(os.environ.get("PACKED_DIR", root / "data" / "g1_emm_packed"))
+    db = str(os.environ.get("EMM_DB_PATH", root / "data" / "emm_db.npz"))
 
     # 1. Zigzag Pillar Slalom (Baseline MM vs EMM)
     disks = [

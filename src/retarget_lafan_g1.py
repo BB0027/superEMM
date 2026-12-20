@@ -15,12 +15,14 @@ import mujoco as mj
 import numpy as np
 from scipy.spatial.transform import Rotation as R, Slerp
 
-sys.path.insert(0, "/mnt2/ztx/gmr")
+ROOT_DIR = Path(os.environ.get("SUPEREMM_ROOT", Path(__file__).resolve().parent.parent))
+GMR_ROOT = Path(os.environ.get("GMR_ROOT", ROOT_DIR.parent / "gmr"))
+sys.path.insert(0, str(GMR_ROOT))
 
-LAFAN_DIR = Path("/mnt2/ztx/marvin_retarget_v1/sources/lafan1")
-GMR_G1_XML = "/mnt2/ztx/gmr/assets/unitree_g1/g1_mocap_29dof.xml"
-OUT_CLIPS_DIR = Path("/mnt2/ztx/emm_supermimic_mvp/data/clips")
-OUT_PACKED_DIR = Path("/mnt2/ztx/emm_supermimic_mvp/data/g1_emm_packed")
+LAFAN_DIR = Path(os.environ.get("LAFAN_DIR", ROOT_DIR / "data" / "lafan1"))
+GMR_G1_XML = os.environ.get("GMR_G1_XML", str(GMR_ROOT / "assets" / "unitree_g1" / "g1_mocap_29dof.xml"))
+OUT_CLIPS_DIR = Path(os.environ.get("OUT_CLIPS_DIR", ROOT_DIR / "data" / "clips"))
+OUT_PACKED_DIR = Path(os.environ.get("OUT_PACKED_DIR", ROOT_DIR / "data" / "g1_emm_packed"))
 
 SELECTED_BVHS = [
     "walk1_subject1.bvh",

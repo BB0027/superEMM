@@ -14,7 +14,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-sys.path.insert(0, "/mnt2/ztx/emm_supermimic_mvp/src")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from sim_emm_supermimic import run_episode
 
 

@@ -17,7 +17,7 @@
     "mean_search_ms": 6.46,
     "mean_lidar_ms": 4.33,
     "switches": 16,
-    "out_mp4": "/mnt2/ztx/emm_supermimic_mvp/videos/lidar_10k/01c_slalom_lidar.mp4"
+    "out_mp4": "01c_slalom_lidar.mp4"
   },
   {
     "scenario": "corridor",
@@ -37,7 +37,7 @@
     "mean_search_ms": 8.78,
     "mean_lidar_ms": 5.66,
     "switches": 16,
-    "out_mp4": "/mnt2/ztx/emm_supermimic_mvp/videos/lidar_10k/02c_corridor_lidar.mp4"
+    "out_mp4": "02c_corridor_lidar.mp4"
   },
   {
     "scenario": "dynamic_dodge",
@@ -57,7 +57,7 @@
     "mean_search_ms": 8.74,
     "mean_lidar_ms": 4.55,
     "switches": 13,
-    "out_mp4": "/mnt2/ztx/emm_supermimic_mvp/videos/lidar_10k/03c_dynamic_lidar.mp4"
+    "out_mp4": "03c_dynamic_lidar.mp4"
   },
   {
     "scenario": "low_beam",
@@ -77,7 +77,7 @@
     "mean_search_ms": 10.99,
     "mean_lidar_ms": 4.74,
     "switches": 14,
-    "out_mp4": "/mnt2/ztx/emm_supermimic_mvp/videos/lidar_10k/04c_low_beam_lidar.mp4",
+    "out_mp4": "04c_low_beam_lidar.mp4",
     "z_pre": 1.137,
     "z_under_mean": 0.882,
     "z_under_min": 0.843,

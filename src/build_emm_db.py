@@ -13,6 +13,7 @@ Computes per-frame:
 from __future__ import annotations
 
 import json
+import os
 import time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -20,9 +21,11 @@ from pathlib import Path
 import mujoco as mj
 import numpy as np
 
-PACKED_DIR = Path("/mnt2/ztx/emm_supermimic_mvp/data/g1_emm_packed")
-G1_XML = "/mnt2/ztx/gmr/assets/unitree_g1/g1_mocap_29dof.xml"
-OUT_DB = Path("/mnt2/ztx/emm_supermimic_mvp/data/emm_db.npz")
+ROOT_DIR = Path(os.environ.get("SUPEREMM_ROOT", Path(__file__).resolve().parent.parent))
+GMR_ROOT = Path(os.environ.get("GMR_ROOT", ROOT_DIR.parent / "gmr"))
+PACKED_DIR = Path(os.environ.get("PACKED_DIR", ROOT_DIR / "data" / "g1_emm_packed"))
+G1_XML = os.environ.get("GMR_G1_XML", str(GMR_ROOT / "assets" / "unitree_g1" / "g1_mocap_29dof.xml"))
+OUT_DB = Path(os.environ.get("EMM_DB_PATH", ROOT_DIR / "data" / "emm_db.npz"))
 
 FPS = 50.0
 DT = 1.0 / FPS

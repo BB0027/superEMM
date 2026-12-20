@@ -11,7 +11,7 @@
     "fallen": false,
     "mean_search_ms": 1.84,
     "switches": 19,
-    "out_mp4": "/mnt2/ztx/emm_supermimic_mvp/videos/final_10k/01a_slalom_baseline.mp4"
+    "out_mp4": "01a_slalom_baseline.mp4"
   },
   {
     "scenario": "slalom",
@@ -25,7 +25,7 @@
     "fallen": false,
     "mean_search_ms": 5.45,
     "switches": 22,
-    "out_mp4": "/mnt2/ztx/emm_supermimic_mvp/videos/final_10k/01b_slalom_emm.mp4"
+    "out_mp4": "01b_slalom_emm.mp4"
   },
   {
     "scenario": "corridor",
@@ -39,7 +39,7 @@
     "fallen": false,
     "mean_search_ms": 1.7,
     "switches": 9,
-    "out_mp4": "/mnt2/ztx/emm_supermimic_mvp/videos/final_10k/02a_corridor_baseline.mp4"
+    "out_mp4": "02a_corridor_baseline.mp4"
   },
   {
     "scenario": "corridor",
@@ -53,7 +53,7 @@
     "fallen": false,
     "mean_search_ms": 9.82,
     "switches": 15,
-    "out_mp4": "/mnt2/ztx/emm_supermimic_mvp/videos/final_10k/02b_corridor_emm.mp4"
+    "out_mp4": "02b_corridor_emm.mp4"
   },
   {
     "scenario": "dynamic_dodge",
@@ -67,7 +67,7 @@
     "fallen": false,
     "mean_search_ms": 1.77,
     "switches": 2,
-    "out_mp4": "/mnt2/ztx/emm_supermimic_mvp/videos/final_10k/03a_dynamic_baseline.mp4"
+    "out_mp4": "03a_dynamic_baseline.mp4"
   },
   {
     "scenario": "dynamic_dodge",
@@ -81,7 +81,7 @@
     "fallen": false,
     "mean_search_ms": 5.53,
     "switches": 25,
-    "out_mp4": "/mnt2/ztx/emm_supermimic_mvp/videos/final_10k/03b_dynamic_emm.mp4"
+    "out_mp4": "03b_dynamic_emm.mp4"
   },
   {
     "scenario": "low_beam",
@@ -95,7 +95,7 @@
     "fallen": false,
     "mean_search_ms": 1.69,
     "switches": 20,
-    "out_mp4": "/mnt2/ztx/emm_supermimic_mvp/videos/final_10k/04a_low_beam_baseline.mp4",
+    "out_mp4": "04a_low_beam_baseline.mp4",
     "z_pre": 1.125,
     "z_under_mean": 1.119,
     "z_under_min": 1.055,
@@ -113,7 +113,7 @@
     "fallen": false,
     "mean_search_ms": 5.58,
     "switches": 18,
-    "out_mp4": "/mnt2/ztx/emm_supermimic_mvp/videos/final_10k/04b_low_beam_emm.mp4",
+    "out_mp4": "04b_low_beam_emm.mp4",
     "z_pre": 1.147,
     "z_under_mean": 0.898,
     "z_under_min": 0.865,

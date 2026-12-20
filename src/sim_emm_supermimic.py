@@ -34,7 +34,7 @@ import torch
 from tensordict import TensorDict
 
 # Ensure local modules & supermimic are importable
-sys.path.insert(0, "/mnt2/ztx/emm_supermimic_mvp/src")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import mjlab.tasks  # noqa: F401
 import supermimic.tasks  # noqa: F401
@@ -75,8 +75,9 @@ from lidar_perception import (
     SimLivoxMid360,
 )
 
-PACKED_DIR = Path("/mnt2/ztx/emm_supermimic_mvp/data/g1_emm_packed")
-EMM_DB_PATH = Path("/mnt2/ztx/emm_supermimic_mvp/data/emm_db.npz")
+ROOT_DIR = Path(os.environ.get("SUPEREMM_ROOT", Path(__file__).resolve().parent.parent))
+PACKED_DIR = Path(os.environ.get("PACKED_DIR", ROOT_DIR / "data" / "g1_emm_packed"))
+EMM_DB_PATH = Path(os.environ.get("EMM_DB_PATH", ROOT_DIR / "data" / "emm_db.npz"))
 JOINT_NAMES = json.loads((PACKED_DIR / "joint_names.json").read_text())
 
 
